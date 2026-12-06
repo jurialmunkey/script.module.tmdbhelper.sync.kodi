@@ -20,14 +20,6 @@ class KodiLibraryClient:
             'playcount', 'lastplayed', 'resume', 'runtime', 'file'),
     }
 
-    @cached_property
-    def query_database(self):
-        return self.get_query_database()
-
-    def get_query_database(self):
-        from tmdbhelper.lib.query.database.database import FindQueriesDatabase
-        return FindQueriesDatabase()
-
     def request(self, method, params=None):
         response = get_jsonrpc(method, params)
         try:
@@ -54,19 +46,15 @@ class KodiLibraryClient:
                 raise KodiLibraryError(f'{method}: incomplete library snapshot')
             start = limits['end']
 
-    def get_tmdb_id(self, item, media_type):
+    @staticmethod
+    def get_unique_ids(item):
         try:
-            unique_ids = item['uniqueid']
+            return item['uniqueid']
         except KeyError:
-            unique_ids = {}
-        tmdb_id = try_int(unique_ids.get('tmdb'))
-        if tmdb_id:
-            return tmdb_id
-        imdb_id = unique_ids.get('imdb') or item.get('imdbnumber', '')
-        imdb_id = imdb_id if imdb_id.startswith('tt') else None
-        return self.query_database.get_tmdb_id(
-            tmdb_type='movie' if media_type == 'movie' else 'tv',
-            imdb_id=imdb_id, tvdb_id=unique_ids.get('tvdb'))
+            return {}
+
+    def get_tmdb_id(self, item, media_type):
+        return try_int(self.get_unique_ids(item).get('tmdb')) or None
 
     def get_targets(self, tmdb_type, tmdb_id, season=None, episode=None):
         media_type = 'movie' if tmdb_type == 'movie' else 'tvshow'
@@ -116,3 +104,27 @@ class KodiLibraryClient:
         if playing_item.get('type') == media_type and playing_item.get('id') == item[f'{media_type}id']:
             return True
         return bool(item['file'] and item['file'] == playing_item.get('file'))
+
+
+class KodiLookupLibraryClient(KodiLibraryClient):
+    """Identify items without a TMDb uniqueid from their IMDb or TVDb IDs.
+    Unmatched IDs may query TMDb online on every library read."""
+
+    @cached_property
+    def query_database(self):
+        return self.get_query_database()
+
+    def get_query_database(self):
+        from tmdbhelper.lib.query.database.database import FindQueriesDatabase
+        return FindQueriesDatabase()
+
+    def get_tmdb_id(self, item, media_type):
+        return super().get_tmdb_id(item, media_type) or self.find_tmdb_id(item, media_type)
+
+    def find_tmdb_id(self, item, media_type):
+        unique_ids = self.get_unique_ids(item)
+        imdb_id = unique_ids.get('imdb') or item.get('imdbnumber', '')
+        return self.query_database.get_tmdb_id(
+            tmdb_type='movie' if media_type == 'movie' else 'tv',
+            imdb_id=imdb_id if imdb_id.startswith('tt') else None,
+            tvdb_id=unique_ids.get('tvdb'))

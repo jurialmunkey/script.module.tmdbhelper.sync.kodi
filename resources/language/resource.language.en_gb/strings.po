@@ -43,3 +43,11 @@ msgstr ""
 msgctxt "#32009"
 msgid "Continue next episodes from the most recently completed episode, including previously watched episodes. When disabled, show the first unwatched episode and omit fully watched shows."
 msgstr ""
+
+msgctxt "#32010"
+msgid "Look up missing TMDb IDs"
+msgstr ""
+
+msgctxt "#32011"
+msgid "Match library items without a TMDb ID by their IMDb or TVDb ID. Can considerably slow down syncing for large libraries."
+msgstr ""

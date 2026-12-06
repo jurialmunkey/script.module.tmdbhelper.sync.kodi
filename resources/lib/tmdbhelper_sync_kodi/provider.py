@@ -2,7 +2,7 @@ from jurialmunkey.ftools import cached_property
 from jurialmunkey.window import get_property
 from tmdbhelper.lib.addon.consts import KODI_LIBRARY_LAST_UPDATED
 from tmdbhelper.lib.sync.providers.base import SyncProvider
-from tmdbhelper_sync_kodi.library import KodiLibraryClient
+from tmdbhelper_sync_kodi.library import KodiLibraryClient, KodiLookupLibraryClient
 from tmdbhelper_sync_kodi.settings import KodiSettings
 from tmdbhelper_sync_kodi.sync import synctype, datasync
 from tmdbhelper_sync_kodi.actions.basic import ItemWatched, ItemUnwatched
@@ -52,6 +52,8 @@ class Provider(SyncProvider):
         return self.get_library()
 
     def get_library(self):
+        if self.settings.tmdb_id_lookup:
+            return KodiLookupLibraryClient()
         return KodiLibraryClient()
 
     @cached_property

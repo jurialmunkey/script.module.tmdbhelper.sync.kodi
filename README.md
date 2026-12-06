@@ -60,10 +60,14 @@ for TMDbHelper's provider discovery.
   values. Repeated adds preserve the original date; removing and re-adding starts
   a new listing.
 
-Identity comes from movie/show `uniqueid.tmdb`, falling back to the core cached
-IMDb/TVDb-to-TMDb lookup. Episodes use the parent show's identity and their season
-and episode numbers; an episode's own TMDb ID is never treated as the show's ID.
-Items without a resolvable external identity are skipped with a diagnostic log.
+Identity comes from movie/show `uniqueid.tmdb`. Enable **Look up missing TMDb IDs**
+in this module's Sync settings to fall back to the core cached IMDb/TVDb-to-TMDb
+lookup. It is disabled by default: unmatched IDs may query TMDb online on every
+library read, which can considerably slow down syncing for large libraries. The
+setting applies from the next sync request, action, or playback; previously synced
+data refreshes on the next library sync. Episodes use the parent show's identity and
+their season and episode numbers; an episode's own TMDb ID is never treated as the
+show's ID. Items without a resolvable identity are skipped with a diagnostic log.
 No title-only matching is used for writes.
 
 Library snapshots refresh after video-library update/removal notifications or a

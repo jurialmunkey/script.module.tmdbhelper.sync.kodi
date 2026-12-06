@@ -19,6 +19,10 @@ class KodiSettings:
     def rewatch_enabled(self):
         return self.addon.getSettingBool('rewatch_enabled')
 
+    @property
+    def tmdb_id_lookup(self):
+        return self.addon.getSettingBool('tmdb_id_lookup')
+
 
 class ImportHistorySettings:
     heading = 'Kodi: Import watched/progress'
