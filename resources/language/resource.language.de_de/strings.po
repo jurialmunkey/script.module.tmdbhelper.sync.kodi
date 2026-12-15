@@ -1,0 +1,53 @@
+msgid ""
+msgstr ""
+"Language: de_DE\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgctxt "#32000"
+msgid "Sync"
+msgstr "Synchronisieren"
+
+msgctxt "#32001"
+msgid "Sync watched/progress from provider..."
+msgstr "Gesehene Inhalte und Wiedergabefortschritt vom Anbieter synchronisieren..."
+
+msgctxt "#32002"
+msgid "Import watched history and playback progress from another installed sync provider. Library matches update Kodi; other movies and episodes use the separate history database. Newer local state is preserved."
+msgstr "Den Wiedergabeverlauf und den Wiedergabefortschritt von einem anderen installierten Synchronisierungsanbieter importieren. Übereinstimmungen in der Bibliothek aktualisieren Kodi; andere Filme und Folgen werden in der separaten Verlaufsdatenbank gespeichert. Neuere lokale Daten bleiben erhalten."
+
+msgctxt "#32003"
+msgid "No other watched sync providers are installed and enabled."
+msgstr "Es sind keine weiteren Anbieter für die Synchronisierung gesehener Inhalte installiert und aktiviert."
+
+msgctxt "#32004"
+msgid "Authorize {0} before importing its watched history and progress."
+msgstr "Autorisiere {0}, bevor du den Wiedergabeverlauf und -fortschritt importierst."
+
+msgctxt "#32005"
+msgid "Import failed after updating {0} items. Completed updates were retained. See the Kodi log for details."
+msgstr "Der Import ist fehlgeschlagen, nachdem {0} Einträge aktualisiert wurden. Bereits abgeschlossene Aktualisierungen bleiben erhalten. Weitere Informationen findest du im Kodi-Protokoll."
+
+msgctxt "#32006"
+msgid "Import complete. Updated {0} movies and episodes."
+msgstr "Import abgeschlossen. {0} Filme und Folgen wurden aktualisiert."
+
+msgctxt "#32007"
+msgid "Progress could not be imported for {0} library entries without a known runtime."
+msgstr "Der Wiedergabefortschritt konnte für {0} Bibliothekseinträge ohne bekannte Laufzeit nicht importiert werden."
+
+msgctxt "#32008"
+msgid "Enable rewatching"
+msgstr "Erneutes Ansehen aktivieren"
+
+msgctxt "#32009"
+msgid "Continue next episodes from the most recently completed episode, including previously watched episodes. When disabled, show the first unwatched episode and omit fully watched shows."
+msgstr "Die nächsten Folgen ab der zuletzt abgeschlossenen Folge fortsetzen, auch wenn diese bereits angesehen wurden. Ist die Option deaktiviert, wird die erste ungesehene Folge angezeigt und vollständig angesehene Serien werden ausgeblendet."
+
+msgctxt "#32010"
+msgid "Look up missing TMDb IDs"
+msgstr "Fehlende TMDb-IDs suchen"
+
+msgctxt "#32011"
+msgid "Match library items without a TMDb ID by their IMDb or TVDb ID. Can considerably slow down syncing for large libraries."
+msgstr "Bibliothekseinträge ohne TMDb-ID anhand ihrer IMDb- oder TVDb-ID zuordnen. Dies kann die Synchronisierung bei großen Bibliotheken erheblich verlangsamen."
